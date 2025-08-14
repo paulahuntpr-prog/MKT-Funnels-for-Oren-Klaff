@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oren Klaff HubSpot Marketing Funnels</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6600, #ff8f40);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .hubspot-badge {
+            background: white;
+            color: #ff6600;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            background: #f8f9fa;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            color: #666;
+        }
+
+        .tab-button.active {
+            background: #ff6600;
+            color: white;
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #e9ecef;
+        }
+
+        .tab-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            min-height: 600px;
+        }
+
+        .funnel-overview {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .funnel-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .funnel-step {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 5px solid #ff6600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .funnel-step:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .step-metric {
+            background: linear-gradient(135deg, #ff6600, #ff8f40);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .step-description {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .step-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tool-tag {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .workflow-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .workflow-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .workflow-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+        }
+
+        .workflow-header h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .workflow-header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .workflow-content {
+            padding: 20px;
+        }
+
+        .workflow-step {
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+            position: relative;
+        }
+
+        .workflow-step h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .workflow-step ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .workflow-step li {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .workflow-step li::before {
+            content: '•';
+            color: #28a745;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .integration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .integration-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid #ff6600;
+            transition: all 0.3s ease;
+        }
+
+        .integration-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .integration-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .integration-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+            color: #ff6600;
+        }
+
+        .integration-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .email-sequence {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .email-card {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #ff6600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .email-week {
+            font-size: 0.9rem;
+            color: #ff6600;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .email-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .email-description {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .funnel-flow {
+                grid-template-columns: 1fr;
+            }
+            
+            .workflow-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Oren Klaff's Investor Marketing System</h1>
+            <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 10px;">Developed by Paula Hunt</p>
+            <p style="margin-top: 15px;">Complete automation funnels for webinars, podcasts, and email marketing</p>
+            <div class="hubspot-badge">🧡 HubSpot + BigMarker Integration</div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('overview')">Funnel Overview</button>
+            <button class="tab-button" onclick="showTab('webinar')">Webinar System</button>
+            <button class="tab-button" onclick="showTab('podcast')">Podcast Strategy</button>
+            <button class="tab-button" onclick="showTab('email')">Email Marketing</button>
+            <button class="tab-button" onclick="showTab('integrations')">Integrations</button>
+            <button class="tab-button" onclick="showTab('automation')">Automation</button>
+        </div>
+
+        <div class="tab-content">
+            <!-- Overview Tab -->
+            <div id="overview" class="tab-section">
+                <div class="section-title">Master Conversion Funnel</div>
+                
+                <div class="funnel-flow">
+                    <div class="funnel-step">
+                        <div class="step-header">
+                            <div class="step-title">🎯 Traffic Generation</div>
+                        </div>
+                        <div class="step-description">Multi-channel traffic acquisition through paid and organic channels targeting investors and decision-makers</div>
+                        <div class="step-tools">
+                            <span class="tool-tag">LinkedIn Ads ($4,800/mo)</span>
+                            <span class="tool-tag">Facebook/Instagram ($3,600/mo)</span>
+                            <span class="tool-tag">Google Ads ($3,600/mo)</span>
+                            <span class="tool-tag">SEO Content</span>
+                            <span class="tool-tag">Podcast Distribution</span>
+                        </div>
+                    </div>
+
+                    <div class="funnel-step">
+                        <div class="step-header">
+                            <div class="step-title">📝 Lead Capture</div>
+                        </div>
+                        <div class="step-description">High-converting lead magnets and registration forms with progressive profiling to capture investor information</div>
+                        <div class="step-tools">
+                            <span class="tool-tag">HubSpot Forms</span>
+                            <span class="tool-tag">Landing Pages</span>
+                            <span class="tool-tag">Investor Briefings</span>
+                            <span class="tool-tag">Progressive Profiling</span>
+                            <span class="tool-tag">UTM Tracking</span>
+                        </div>
+                    </div>
+
+                    <div class="funnel-step">
+                        <div class="step-header">
+                            <div class="step-title">📧 Email Nurturing</div>
+                        </div>
+                        <div class="step-description">Weekly email cadence building trust and authority while warming leads for monthly webinar conversion</div>
+                        <div class="step-tools">
+                            <span class="tool-tag">Welcome Series</span>
+                            <span class="tool-tag">Weekly Newsletter</span>
+                            <span class="tool-tag">Smart Content</span>
+                            <span class="tool-tag">Behavioral Triggers</span>
+                            <span class="tool-tag">Segmentation</span>
+                        </div>
+                    </div>
+
+                    <div class="funnel-step">
+                        <div class="step-header">
+                            <div class="step-title">🎙️ Content Engagement</div>
+                        </div>
+                        <div class="step-description">Strategic podcast positioning driving deeper engagement and establishing Oren as the authority in deal-making</div>
+                        <div class="step-tools">
+                            <span class="tool-tag">Podcast Episodes</span>
+                            <span class="tool-tag">Micro-Content (6-10 pieces)</span>
+                            <span class="tool-tag">Guest Strategy</span>
+                            <span class="tool-tag">Social Distribution</span>
+                            <span class="tool-tag">SEO Optimization</span>
+                        </div>
+                    </div>
+
+                    <div class="funnel-step">
+                        <div class="step-header">
+                            <div class="step-title">💻 BigMarker Webinars</div>
+                        </div>
+                        <div class="step-description">Monthly investor webinars with advanced engagement tracking, interactive elements, and behavior-based follow-up</div>
+                        <div class="step-tools">
+                            <span class="tool-tag">BigMarker Platform</span>
+                            <span class="tool-tag">Interactive Polls</span>
+                            <span class="tool-tag">Q&A Sessions</span>
+                            <span class="tool-tag">Engagement Scoring</span>
+                            <span class="tool-tag">Replay System</span>
+                        </div>
+                    </div>
+
+                    <div class="funnel-step">
+                        <div class="step-header">
+                            <div class="step-title">💰 Sales Conversion</div>
+                        </div>
+                        <div class="step-description">Qualified leads converted through personalized outreach, deal structuring, and Oren's proven negotiation methods</div>
+                        <div class="step-tools">
+                            <span class="tool-tag">Lead Scoring (MQL: 30+, SQL: 50+)</span>
+                            <span class="tool-tag">Sales Handoff</span>
+                            <span class="tool-tag">Meeting Booking</span>
+                            <span class="tool-tag">Deal Pipeline</span>
+                            <span class="tool-tag">Revenue Tracking</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Webinar Tab -->
+            <div id="webinar" class="tab-section" style="display: none;">
+                <div class="section-title">BigMarker Webinar System</div>
+                
+                <div class="workflow-grid">
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>Campaign Timeline</h3>
+                            <p>14-day promotion cycle for maximum attendance</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>T-14 Days: Campaign Launch</h4>
+                                <ul>
+                                    <li>TOFU ads on LinkedIn & Facebook (investment opportunity framing)</li>
+                                    <li>Organic social posts across all channels</li>
+                                    <li>Soft announcement in weekly email</li>
+                                    <li>HubSpot event creation and tracking setup</li>
+                                <ul>
+                                    <li>Email clicked: +5 points</li>
+                                    <li>Webinar registered: +10 points</li>
+                                    <li>Webinar attended: +15 points</li>
+                                    <li>Meeting booked: +25 points</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Qualification Thresholds</h4>
+                                <ul>
+                                    <li>MQL: ≥30 points (marketing nurture continues)</li>
+                                    <li>SQL: ≥50 points (ready for sales outreach)</li>
+                                    <li>Hot Lead: ≥75 points (immediate sales contact)</li>
+                                    <li>Customer: Deal closed won</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Automated Actions</h4>
+                                <ul>
+                                    <li>MQL: Enhanced email nurture sequence</li>
+                                    <li>SQL: Sales task creation with lead context</li>
+                                    <li>Hot Lead: Same-day outreach requirement</li>
+                                    <li>Re-engagement: 60-day inactive trigger</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>Monthly Webinar Promotion</h3>
+                            <p>Complete campaign cycle for maximum registration</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>T-3 Weeks: Save the Date</h4>
+                                <ul>
+                                    <li>Soft announcement in weekly email</li>
+                                    <li>LinkedIn and Facebook organic posts</li>
+                                    <li>Calendar placeholder for subscribers</li>
+                                    <li>Early bird interest capture</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>T-2 Weeks: Registration Open</h4>
+                                <ul>
+                                    <li>Dedicated invite email #1</li>
+                                    <li>HubSpot workflow enrollment</li>
+                                    <li>Landing page optimization</li>
+                                    <li>Social media promotion campaign</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>T-1 Week: Final Push</h4>
+                                <ul>
+                                    <li>Dedicated invite email #2</li>
+                                    <li>Paid retargeting ads (LinkedIn & Facebook)</li>
+                                    <li>Urgency messaging implementation</li>
+                                    <li>Partner and guest promotion</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Day of Event</h4>
+                                <ul>
+                                    <li>Final reminder 1 hour before</li>
+                                    <li>Live attendance tracking</li>
+                                    <li>Real-time engagement monitoring</li>
+                                    <li>Post-event workflow triggers</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integrations Tab -->
+            <div id="integrations" class="tab-section" style="display: none;">
+                <div class="section-title">Platform Integrations & Ad Strategy</div>
+                
+                <div class="integration-grid">
+                    <div class="integration-card">
+                        <div class="integration-header">
+                            <div class="integration-icon">💼</div>
+                            <div class="integration-title">LinkedIn Ads Integration</div>
+                        </div>
+                        <div class="integration-description">
+                            <strong>Budget:</strong> $4,800/month (40% of total ad spend)<br>
+                            <strong>Targeting:</strong> Investors, VCs, Fund Managers, Manufacturing Innovation<br>
+                            <strong>Formats:</strong> Video ads with Oren, Carousel ads (problem→solution→ROI), Document ads with investor briefing<br>
+                            <strong>HubSpot Sync:</strong> Lead source tracking, UTM parameters, auto-tagging as "Investor Lead"
+                        </div>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-header">
+                            <div class="integration-icon">📱</div>
+                            <div class="integration-title">Facebook & Instagram Ads</div>
+                        </div>
+                        <div class="integration-description">
+                            <strong>Budget:</strong> $3,600/month (30% of total ad spend)<br>
+                            <strong>Strategy:</strong> Retargeting & lookalike audiences from webinar registrants<br>
+                            <strong>Formats:</strong> Short video reels, carousel milestones, Stories ads with swipe-up<br>
+                            <strong>HubSpot Integration:</strong> Pixel tracking, custom audiences, conversion tracking
+                        </div>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-header">
+                            <div class="integration-icon">🔍</div>
+                            <div class="integration-title">Google Ads & YouTube</div>
+                        </div>
+                        <div class="integration-description">
+                            <strong>Budget:</strong> $3,600/month (30% of total ad spend)<br>
+                            <strong>Focus:</strong> Search ads for webinar topics + YouTube pre-roll with podcast snippets<br>
+                            <strong>Keywords:</strong> Investment opportunities, deal-making, venture capital<br>
+                            <strong>HubSpot Tracking:</strong> Conversion goals, attribution reporting, lead quality scoring
+                        </div>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-header">
+                            <div class="integration-icon">📹</div>
+                            <div class="integration-title">BigMarker Webinar Platform</div>
+                        </div>
+                        <div class="integration-description">
+                            <strong>Features:</strong> Advanced engagement tracking, poll responses, Q&A participation<br>
+                            <strong>HubSpot Sync:</strong> Registration data, attendance tracking, engagement scores<br>
+                            <strong>Automation:</strong> Post-webinar segmentation, replay delivery, follow-up sequences<br>
+                            <strong>Analytics:</strong> Conversion path analysis, ROI tracking, behavioral scoring
+                        </div>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-header">
+                            <div class="integration-icon">🎙️</div>
+                            <div class="integration-title">Podcast Distribution</div>
+                        </div>
+                        <div class="integration-description">
+                            <strong>Platforms:</strong> Apple Podcasts, Spotify, YouTube, Google Podcasts<br>
+                            <strong>Analytics:</strong> Download tracking, listener demographics, episode performance<br>
+                            <strong>HubSpot Connection:</strong> UTM tracking for episode links, listener-to-lead conversion<br>
+                            <strong>Content Repurposing:</strong> Transcripts for SEO, audiograms for social media
+                        </div>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-header">
+                            <div class="integration-icon">⚡</div>
+                            <div class="integration-title">Email & Analytics</div>
+                        </div>
+                        <div class="integration-description">
+                            <strong>SendGrid Integration:</strong> Enhanced deliverability, advanced email analytics<br>
+                            <strong>Performance Tracking:</strong> Open rates, click-through rates, engagement patterns<br>
+                            <strong>Segmentation:</strong> Behavioral triggers, engagement scoring, lifecycle automation<br>
+                            <strong>Compliance:</strong> GDPR-compliant data handling, preference management
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-grid">
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>Campaign Timeline</h3>
+                            <p>14-day webinar promotion cycle</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>T-14 Days: Campaign Launch</h4>
+                                <ul>
+                                    <li>TOFU ads on LinkedIn & Facebook</li>
+                                    <li>Investment opportunity framing</li>
+                                    <li>Organic social posts across channels</li>
+                                    <li>HubSpot event setup and tracking</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>T-7 Days: Intensified Promotion</h4>
+                                <ul>
+                                    <li>MOFU ads with social proof and market data</li>
+                                    <li>Investor brief download campaigns</li>
+                                    <li>Retargeting workflow activation</li>
+                                    <li>Guest and partner cross-promotion</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>T-2 Days: Final Push</h4>
+                                <ul>
+                                    <li>BOFU urgency ads with countdown</li>
+                                    <li>Direct sales team outreach</li>
+                                    <li>Last seats messaging</li>
+                                    <li>Calendar integration reminders</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Post-Webinar</h4>
+                                <ul>
+                                    <li>Retargeting attendees with meeting CTAs</li>
+                                    <li>Non-attendee replay campaigns</li>
+                                    <li>Engagement-based follow-up sequences</li>
+                                    <li>Next webinar soft promotion</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>HubSpot Configuration</h3>
+                            <p>Essential setup requirements</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>Contact Properties</h4>
+                                <ul>
+                                    <li>Lead source tracking and attribution</li>
+                                    <li>Content engagement scoring</li>
+                                    <li>Webinar attendance and engagement</li>
+                                    <li>Podcast listening behavior data</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Deal Pipeline Setup</h4>
+                                <ul>
+                                    <li>Lead qualification stage</li>
+                                    <li>Webinar attendee stage</li>
+                                    <li>Proposal and negotiation stages</li>
+                                    <li>Closed won/lost with attribution</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Smart Lists & Segmentation</h4>
+                                <ul>
+                                    <li>Active email subscribers</li>
+                                    <li>Webinar registrants and attendees</li>
+                                    <li>High-engagement content consumers</li>
+                                    <li>Re-engagement targets</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Workflow Automation</h4>
+                                <ul>
+                                    <li>Lead nurturing sequences</li>
+                                    <li>Event-based triggers</li>
+                                    <li>Sales notification workflows</li>
+                                    <li>Customer onboarding processes</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Automation Tab -->
+            <div id="automation" class="tab-section" style="display: none;">
+                <div class="section-title">Complete HubSpot Automation System</div>
+                
+                <div class="workflow-grid">
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>Investor Lead Automation</h3>
+                            <p>Giant Partners campaign workflow</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>Lead Capture & Tagging</h4>
+                                <ul>
+                                    <li>Ad clicks → HubSpot investor registration form</li>
+                                    <li>Auto-tag as "Investor Lead - Radical Surfaces"</li>
+                                    <li>Progressive profiling for accreditation status</li>
+                                    <li>UTM parameter tracking for campaign attribution</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Investor Nurture Sequence</h4>
+                                <ul>
+                                    <li>Immediate: Webinar confirmation + calendar invite</li>
+                                    <li>Day -3: Market opportunity brief + agenda preview</li>
+                                    <li>Day -1: Final reminder + exclusive investor materials</li>
+                                    <li>Day 0: Live webinar access + VIP investor chat</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Post-Webinar Investor Flow</h4>
+                                <ul>
+                                    <li>High-engagement: Direct partner outreach + deck</li>
+                                    <li>Attended: Thank you + full presentation materials</li>
+                                    <li>No-show: Replay + investor brief download</li>
+                                    <li>Meeting requests: Calendar booking + due diligence packet</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>Podcast Growth Automation</h3>
+                            <p>Multi-channel distribution and conversion</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>Content Distribution</h4>
+                                <ul>
+                                    <li>Auto-publish to Apple, Spotify, YouTube</li>
+                                    <li>Social media content scheduling (6-10 pieces)</li>
+                                    <li>Email notification to subscriber list</li>
+                                    <li>LinkedIn article with episode highlights</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Listener Engagement Tracking</h4>
+                                <ul>
+                                    <li>Episode page visits tracked in HubSpot</li>
+                                    <li>Download and play-through analytics</li>
+                                    <li>Social engagement on episode content</li>
+                                    <li>Email click-through from announcements</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Conversion to Webinar Funnel</h4>
+                                <ul>
+                                    <li>Podcast listeners → lead magnets → email list</li>
+                                    <li>Episode CTAs driving webinar registration</li>
+                                    <li>Guest audience cross-pollination</li>
+                                    <li>Premium content gates for engagement</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>Email Marketing Automation</h3>
+                            <p>Weekly cadence and webinar promotion</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>Weekly Email Sequence</h4>
+                                <ul>
+                                    <li>Week 1: Educational insight with market trends</li>
+                                    <li>Week 2: Case study tied to webinar topic</li>
+                                    <li>Week 3: Problem-solution teaser</li>
+                                    <li>Week 4: Direct webinar invitation with urgency</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Behavioral Segmentation</h4>
+                                <ul>
+                                    <li>High engagement: Fast-track to sales</li>
+                                    <li>Medium engagement: Continue nurturing</li>
+                                    <li>Low engagement: Re-engagement sequence</li>
+                                    <li>Inactive (60 days): Win-back campaign</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Smart Content Delivery</h4>
+                                <ul>
+                                    <li>Industry-specific email personalization</li>
+                                    <li>Lifecycle stage-based content</li>
+                                    <li>Geographic and timezone optimization</li>
+                                    <li>A/B testing for continuous improvement</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>BigMarker Webinar Automation</h3>
+                            <p>End-to-end webinar workflow</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>Registration & Setup</h4>
+                                <ul>
+                                    <li>HubSpot form → BigMarker registration sync</li>
+                                    <li>Contact property updates and tagging</li>
+                                    <li>Confirmation email with calendar invite</li>
+                                    <li>Reminder sequence automation (3 emails)</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Live Event Tracking</h4>
+                                <ul>
+                                    <li>Real-time attendance monitoring</li>
+                                    <li>Engagement scoring (chat, polls, Q&A)</li>
+                                    <li>Interaction data sync to HubSpot</li>
+                                    <li>Behavioral segmentation preparation</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Post-Webinar Workflows</h4>
+                                <ul>
+                                    <li>Data import from BigMarker to HubSpot</li>
+                                    <li>Engagement-based follow-up sequences</li>
+                                    <li>Sales task creation for qualified leads</li>
+                                    <li>Replay delivery and access tracking</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>Lead Scoring & Qualification</h3>
+                            <p>Automated MQL/SQL process</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>Scoring System</h4>
+                                <ul>
+                                    <li>Email click: +5 points</li>
+                                    <li>Webinar registration: +10 points</li>
+                                    <li>Webinar attendance: +15 points</li>
+                                    <li>High engagement: +5-10 additional points</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Qualification Thresholds</h4>
+                                <ul>
+                                    <li>MQL: ≥30 points (enhanced nurturing)</li>
+                                    <li>SQL: ≥50 points (sales handoff)</li>
+                                    <li>Hot Lead: ≥75 points (immediate contact)</li>
+                                    <li>Customer: Deal progression tracking</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Sales Handoff Process</h4>
+                                <ul>
+                                    <li>Automated task creation for sales team</li>
+                                    <li>Lead context and engagement history</li>
+                                    <li>Recommended talking points</li>
+                                    <li>Meeting scheduling automation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>Cross-Channel Integration</h3>
+                            <p>Unified customer journey tracking</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>Data Unification</h4>
+                                <ul>
+                                    <li>Merge touchpoints across all channels</li>
+                                    <li>Single customer view in HubSpot</li>
+                                    <li>Complete interaction history</li>
+                                    <li>Attribution tracking and analysis</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Progressive Profiling</h4>
+                                <ul>
+                                    <li>Gradual information collection</li>
+                                    <li>Smart form fields based on known data</li>
+                                    <li>Interest and preference tracking</li>
+                                    <li>Behavioral pattern recognition</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Performance Optimization</h4>
+                                <ul>
+                                    <li>A/B testing across all touchpoints</li>
+                                    <li>Conversion rate optimization</li>
+                                    <li>Campaign performance analysis</li>
+                                    <li>ROI tracking and reporting</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab sections
+            const sections = document.querySelectorAll('.tab-section');
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Remove active class from all tab buttons
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected tab section
+            const targetSection = document.getElementById(tabName);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+
+            // Add active class to clicked button
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show overview tab by default
+            const overviewSection = document.getElementById('overview');
+            if (overviewSection) {
+                overviewSection.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>T-7 Days: Intensified Promotion</h4>
+                                <ul>
+                                    <li>MOFU ads with social proof and market data</li>
+                                    <li>Investor brief download retargeting campaign</li>
+                                    <li>Dedicated invite email #1</li>
+                                    <li>LinkedIn article with webinar preview</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>T-2 Days: Final Push</h4>
+                                <ul>
+                                    <li>BOFU urgency ads with countdown visuals</li>
+                                    <li>"Last seats" messaging across channels</li>
+                                    <li>Direct outreach to warm leads</li>
+                                    <li>Final reminder email with calendar integration</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>BigMarker Integration</h3>
+                            <p>Advanced engagement tracking and automation</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>Registration Sync</h4>
+                                <ul>
+                                    <li>HubSpot form → BigMarker auto-registration</li>
+                                    <li>Contact property updates (webinar topic, source)</li>
+                                    <li>Progressive profiling for investor qualification</li>
+                                    <li>Confirmation email with calendar invite</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Live Engagement Tracking</h4>
+                                <ul>
+                                    <li>Real-time attendance monitoring</li>
+                                    <li>Chat participation scoring (+3 points)</li>
+                                    <li>Poll response tracking (+5 points)</li>
+                                    <li>Q&A engagement measurement (+7 points)</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Post-Webinar Automation</h4>
+                                <ul>
+                                    <li>Data sync from BigMarker to HubSpot</li>
+                                    <li>Behavioral segmentation (high/medium/low engagement)</li>
+                                    <li>Automated follow-up sequences</li>
+                                    <li>Sales task creation for qualified leads</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>Investor Lead Process</h3>
+                            <p>Qualified investor conversion workflow</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>Lead Qualification</h4>
+                                <ul>
+                                    <li>Auto-tag as "Investor Lead - Radical Surfaces"</li>
+                                    <li>Accreditation status progressive profiling</li>
+                                    <li>Investment size and timeline capture</li>
+                                    <li>Industry and background information</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>High-Engagement Follow-up</h4>
+                                <ul>
+                                    <li>Same-day sales outreach for 75+ point leads</li>
+                                    <li>Personalized investment deck delivery</li>
+                                    <li>Direct calendar booking link</li>
+                                    <li>Due diligence packet preparation</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Nurture Sequences</h4>
+                                <ul>
+                                    <li>Attended: Thank you + full presentation + meeting CTA</li>
+                                    <li>No-show: Replay access + re-engagement sequence</li>
+                                    <li>Medium engagement: Additional resources + soft pitch</li>
+                                    <li>Monthly follow-up for ongoing opportunities</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Podcast Tab -->
+            <div id="podcast" class="tab-section" style="display: none;">
+                <div class="section-title">Podcast Growth Strategy</div>
+                
+                <div class="workflow-grid">
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>Strategic Positioning</h3>
+                            <p>Establish authority in deal-making and negotiation</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>Content Strategy</h4>
+                                <ul>
+                                    <li>Position as must-listen source for deal-making</li>
+                                    <li>Focus on negotiation and capital-raising strategies</li>
+                                    <li>3-month editorial calendar aligned with webinars</li>
+                                    <li>Recurring segments ("5-Minute Pitch Breakdown")</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Guest Strategy</h4>
+                                <ul>
+                                    <li>Target VCs, top dealmakers, influential founders</li>
+                                    <li>Cross-promotion with guest audiences</li>
+                                    <li>Co-host webinars with high-value guests</li>
+                                    <li>Build network of industry influencers</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Growth Target</h4>
+                                <ul>
+                                    <li>35% increase in followers within 90 days</li>
+                                    <li>Consistent webinar registrations from listeners</li>
+                                    <li>Enhanced lead quality and engagement</li>
+                                    <li>Expanded reach and industry recognition</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>Content Repurposing</h3>
+                            <p>Maximize reach through multi-channel distribution</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>Micro-Content Creation</h4>
+                                <ul>
+                                    <li>Extract 6-10 pieces per episode</li>
+                                    <li>15-30 second video clips for social media</li>
+                                    <li>Audiograms with killer quotes</li>
+                                    <li>Quote graphics for LinkedIn and Instagram</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Distribution Schedule</h4>
+                                <ul>
+                                    <li>Pre-launch: 3-day teaser campaign</li>
+                                    <li>Launch day: Email + LinkedIn + Instagram + Facebook</li>
+                                    <li>Midweek: Audiogram with standout quote</li>
+                                    <li>End of week: Webinar reminder with episode tie-in</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>SEO & Evergreen Value</h4>
+                                <ul>
+                                    <li>Full transcripts for website SEO</li>
+                                    <li>Blog post recaps linking to webinars</li>
+                                    <li>Keyword-optimized episode titles</li>
+                                    <li>Long-tail content for sustained discovery</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>Paid Promotion ($2K/month)</h3>
+                            <p>Accelerate growth through targeted advertising</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>LinkedIn Ads ($800/month)</h4>
+                                <ul>
+                                    <li>Target C-suite and finance professionals</li>
+                                    <li>Sponsored posts with podcast clips</li>
+                                    <li>InMail campaigns to decision-makers</li>
+                                    <li>Drive traffic to Apple/Spotify links</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Instagram/Facebook ($800/month)</h4>
+                                <ul>
+                                    <li>Carousel ads with episode highlights</li>
+                                    <li>Reels showcasing key insights</li>
+                                    <li>Stories with swipe-up CTAs</li>
+                                    <li>Retargeting engaged audiences</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>YouTube Pre-roll ($400/month)</h4>
+                                <ul>
+                                    <li>Use podcast clips as video ads</li>
+                                    <li>Target relevant business interests</li>
+                                    <li>Include webinar registration CTAs</li>
+                                    <li>Track conversion to email list</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email Tab -->
+            <div id="email" class="tab-section" style="display: none;">
+                <div class="section-title">Email Marketing Strategy</div>
+                
+                <div class="email-sequence">
+                    <div class="email-card">
+                        <div class="email-week">Week 1</div>
+                        <div class="email-title">Educational Insight</div>
+                        <div class="email-description">
+                            "3 Trends Shaping the Market This Quarter" - Short, punchy content linking to blog/video. Position Oren as thought leader with market analysis and predictions.
+                        </div>
+                    </div>
+
+                    <div class="email-card">
+                        <div class="email-week">Week 2</div>
+                        <div class="email-title">Story/Case Study</div>
+                        <div class="email-description">
+                            Client success story tied to upcoming webinar topic. Real-world application of Oren's methods with specific results and ROI examples.
+                        </div>
+                    </div>
+
+                    <div class="email-card">
+                        <div class="email-week">Week 3</div>
+                        <div class="email-title">Problem-Solution</div>
+                        <div class="email-description">
+                            Identify market challenge → provide teaser solution framework. Promise full solution in upcoming webinar to create anticipation.
+                        </div>
+                    </div>
+
+                    <div class="email-card">
+                        <div class="email-week">Week 4</div>
+                        <div class="email-title">Webinar Focus</div>
+                        <div class="email-description">
+                            Direct invitation with urgency. "Seats are filling fast" messaging with clear agenda, value proposition, and multiple CTAs.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-grid">
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>Smart Content & Segmentation</h3>
+                            <p>Personalized experiences based on HubSpot data</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>Dynamic Content</h4>
+                                <ul>
+                                    <li>Industry-specific email introductions</li>
+                                    <li>Lead stage-based content variations</li>
+                                    <li>Behavioral trigger customization</li>
+                                    <li>Geographic and timezone optimization</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Segmentation Strategy</h4>
+                                <ul>
+                                    <li>TOFU: Educational content and thought leadership</li>
+                                    <li>MOFU: Case studies and social proof</li>
+                                    <li>BOFU: Direct webinar invitations and offers</li>
+                                    <li>Customers: Advanced strategies and upsells</li>
+                                </ul>
+                            </div>
+                            <div class="workflow-step">
+                                <h4>Re-engagement Workflows</h4>
+                                <ul>
+                                    <li>"We miss you" sequence for 60-day inactive</li>
+                                    <li>Win-back campaigns with special access</li>
+                                    <li>Preference center for email frequency</li>
+                                    <li>Sunset sequences for unengaged contacts</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-card">
+                        <div class="workflow-header">
+                            <h3>Lead Scoring System</h3>
+                            <p>Automated qualification and sales handoff</p>
+                        </div>
+                        <div class="workflow-content">
+                            <div class="workflow-step">
+                                <h4>Scoring Rules</h4>
+                                <ul>
+                                    <li>Email clicked: +5 points</li>
+                                    <li>Webinar registered: +10 points</li>
+                                    <li>Webinar attended: +15 points</li>
+                                    <li>Meeting booked: +25 points
